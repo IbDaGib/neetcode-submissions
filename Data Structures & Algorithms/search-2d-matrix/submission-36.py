@@ -1,0 +1,16 @@
+class Solution:
+    def searchMatrix(self, matrix: List[List[int]], target: int) -> bool:
+        l = 0
+        ROWS, COLS = len(matrix), len(matrix[0])
+        r = COLS * ROWS - 1
+        while l<=r:
+            m = (l+r) // 2
+            row = m // COLS
+            col = m % COLS
+            if target == matrix[row][col]:
+                return True
+            elif target < matrix[row][col]:
+                r = m-1
+            else:
+                l = m+1
+        return False
